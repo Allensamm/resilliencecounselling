@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --font-fraunces: 'Fraunces', Georgia, serif;
+  --font-dm-sans:  'DM Sans', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #F8F7F4;
+  color: #1C2B2D;
+  font-family: var(--font-dm-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-fraunces); }
+
+/* ── Scroll progress ── */
+#scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px; width: 0%;
+  background: linear-gradient(90deg, #1B4332, #F4A261);
+  z-index: 9999;
+}
+
+/* ── Animate on scroll ── */
+.aos {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.aos.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Nav link ── */
+.nav-ul {
+  position: relative;
+}
+.nav-ul::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 2px;
+  background: #F4A261;
+  transition: width 0.25s ease;
+}
+.nav-ul:hover::after,
+.nav-ul.active::after { width: 100%; }
+
+/* ── Card hover ── */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 44px rgba(27, 67, 50, 0.12);
+}
+
+/* ── Form focus ── */
+.field:focus {
+  outline: none;
+  border-color: #1B4332;
+  box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.15);
+}
+
+/* ── Diagonal band ── */
+.diagonal-band {
+  clip-path: polygon(0 6%, 100% 0%, 100% 94%, 0% 100%);
+}
+
+/* ── Float ── */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+.float { animation: floatY 6s ease-in-out infinite; }
+.float-slow { animation: floatY 9s ease-in-out infinite reverse; }
+
+/* ── Pulse ring ── */
+@keyframes ring {
+  0%   { transform: scale(1);   opacity: 0.6; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+.ring::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid #F4A261;
+  animation: ring 2s ease-out infinite;
+}
+
+/* ── Divider ── */
+.divider {
+  width: 48px; height: 3px;
+  background: linear-gradient(90deg, #1B4332, #F4A261);
+  border-radius: 2px;
+  margin: 0 auto 1.5rem;
+}
